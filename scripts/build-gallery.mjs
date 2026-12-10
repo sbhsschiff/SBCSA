@@ -20,7 +20,7 @@ const ROOT = path.join(__dirname, "..");
 
 // Re-point this when new photos arrive. Each year lives in "<year> pictures".
 const SOURCE_ROOT = "C:/Users/steve/OneDrive/Desktop/website";
-const YEARS = [2024, 2025, 2026, 2027];
+const YEARS = [2024, 2025, 2026, 2027, 2028];
 
 const OUT_DIR = path.join(ROOT, "public/gallery");
 const MANIFEST = path.join(ROOT, "common/data/gallery-photos.json");
