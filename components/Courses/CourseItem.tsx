@@ -105,6 +105,11 @@ export default function CourseItem({ courseInfo }: CourseItemProps) {
               </div>
             )}
 
+            {/* TEMPORARILY DISABLED — dual enrollment strip, to be switched back on later.
+                Nothing supporting it was removed: the dualEnrollment entries in
+                courses.json, the DualEnrollment type and the logos in public/colleges/
+                are all intact, so re-enabling is just deleting this comment wrapper.
+
             {courseInfo.dualEnrollment && (
               <div className="flex items-center gap-3.5 self-start rounded-lg border border-solid border-white/10 bg-white/5 px-3.5 py-2">
                 {courseInfo.dualEnrollment.logo && (
@@ -124,6 +129,8 @@ export default function CourseItem({ courseInfo }: CourseItemProps) {
                 </span>
               </div>
             )}
+
+            */}
           </div>
         </div>
       </motion.div>
