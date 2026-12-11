@@ -1,6 +1,6 @@
 import { Course } from "@/common/interfaces/course";
 import Image from "next/image";
-import { AiOutlineInfoCircle, AiOutlineLink, AiOutlineWarning } from "react-icons/ai";
+import { AiOutlineInfoCircle, AiOutlineWarning } from "react-icons/ai";
 import { IconContext } from "react-icons";
 import { motion } from "framer-motion";
 
@@ -57,25 +57,6 @@ export default function CourseItem({ courseInfo }: CourseItemProps) {
                 ...(courseInfo.details ?? []),
               ].join(" • ")}
             </div>
-            {courseInfo.dualEnrollment && (
-              <div className="flex items-center gap-3.5 self-start rounded-lg border border-solid border-white/10 bg-white/5 px-3.5 py-2">
-                {courseInfo.dualEnrollment.logo && (
-                  <span className="flex flex-shrink-0 items-center rounded bg-white px-2 py-1.5">
-                    <Image
-                      src={courseInfo.dualEnrollment.logo}
-                      alt={courseInfo.dualEnrollment.college}
-                      width={300}
-                      height={120}
-                      className="h-10 w-auto"
-                    />
-                  </span>
-                )}
-                <span className="flex flex-col leading-tight">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-viking-gold">Dual Enrollment</span>
-                  <span className="text-sm font-semibold">{courseInfo.dualEnrollment.college}</span>
-                </span>
-              </div>
-            )}
             <div className="flex flex-col">
               <h3 className="font-bold">Prerequisites:</h3>
               <ul className="list-inside list-disc">
@@ -124,18 +105,25 @@ export default function CourseItem({ courseInfo }: CourseItemProps) {
               </div>
             )}
 
-            <div className="flex gap-x-4 gap-y-1 flex-wrap text-white items-center justify-start ">
-              {courseInfo.links?.map((item, index) => (
-                <a key={index} className=" hover:text-viking-gold flex items-center font-title font-light justify-center gap-1" target="_blank" href={item.href} rel="noopener noreferrer">
-                  <IconContext.Provider value={{ className: "w-5 h-5" }}>
-                    <div>
-                      <AiOutlineLink />
-                    </div>
-                  </IconContext.Provider>
-                  {item.title}
-                </a>
-              ))}
-            </div>
+            {courseInfo.dualEnrollment && (
+              <div className="flex items-center gap-3.5 self-start rounded-lg border border-solid border-white/10 bg-white/5 px-3.5 py-2">
+                {courseInfo.dualEnrollment.logo && (
+                  <span className="flex flex-shrink-0 items-center rounded bg-white px-2 py-1.5">
+                    <Image
+                      src={courseInfo.dualEnrollment.logo}
+                      alt={courseInfo.dualEnrollment.college}
+                      width={300}
+                      height={120}
+                      className="h-10 w-auto"
+                    />
+                  </span>
+                )}
+                <span className="flex flex-col leading-tight">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-viking-gold">Dual Enrollment</span>
+                  <span className="text-sm font-semibold">{courseInfo.dualEnrollment.college}</span>
+                </span>
+              </div>
+            )}
           </div>
         </div>
       </motion.div>

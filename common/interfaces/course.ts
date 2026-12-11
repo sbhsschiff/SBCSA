@@ -1,11 +1,8 @@
-import {Link} from "./link"
-
 // A college the course carries dual enrollment credit with. The logo is optional
 // so the credit still renders before the college's artwork is in public/colleges/.
 export interface DualEnrollment{
     college: string,
-    logo?: string,
-    href?: string
+    logo?: string
 }
 
 export interface Course{
@@ -18,7 +15,6 @@ export interface Course{
     dualEnrollment?: DualEnrollment,
     image_path?: string,
     description: string,
-    links?: Link[],
     teachers?: string[],
     warnings?: string[],
     infoLabels?: string[],
